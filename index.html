@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>519 스튜디오</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: 작은 앱 스튜디오의 랜딩 페이지, 자신감 있고 깔끔하게
+   IDEA 스튜디오의 쇼케이스 = 실제 출시된 앱 화면이 그대로 전시된 진열대
+   PICTURE 콘모아 앱이 돌아가는 휴대폰 한 대, 공연 목록과 예매 알림까지 완성된 화면
+   COLOUR 흰 바탕, 검정 잉크, 민트 #b8f5d0 큰 색면, 밤에는 검정 바탕에 민트 잉크
+   TYPE Space Grotesk 700(숫자·로고) + Noto Sans KR
+   LAYOUT 노트북: 왼쪽 민트 색면에 큰 519와 소개, 오른쪽 흰 면에 휴대폰 / 폰: 제목, 휴대폰, 버튼 순 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--mint:light-dark(#b8f5d0,#b8f5d0);--onmint:#0b0b0b;--soft:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#e4e4e4,#262626);--panel:light-dark(#f4f6f5,#151715);--field:light-dark(#b8f5d0,#121a15);--fieldink:light-dark(#0b0b0b,#b8f5d0)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.en{font-family:"Space Grotesk","Noto Sans KR",sans-serif}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:14px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none}
+.mark{width:34px;height:34px;border-radius:9px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 13px "Space Grotesk",sans-serif;letter-spacing:-.02em}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{text-decoration:none;color:var(--soft)}
+nav ul a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.field{background:var(--field);color:var(--fieldink);display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:clamp(24px,4vw,64px)}
+.big{font:700 clamp(120px,19vw,260px)/.85 "Space Grotesk",sans-serif;letter-spacing:-.05em;margin:0}
+.field h1{font-weight:900;font-size:clamp(32px,4vw,50px);line-height:1.15;letter-spacing:-.03em;margin:0 0 16px}
+.field p{font-size:17px;margin:0;max-width:30em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:2px solid currentColor;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--fieldink);color:var(--field);border-color:var(--fieldink)}
+.stage{display:grid;place-items:center;padding:clamp(32px,5vw,72px) max(5vw,16px,env(safe-area-inset-right,0px)) clamp(32px,5vw,72px) clamp(16px,3vw,48px);background:var(--bg)}
+.phone{width:min(320px,100%);aspect-ratio:320/660;border-radius:46px;background:#0b0b0b;padding:11px;box-shadow:0 0 0 1px #2a2a2a,18px 22px 0 -2px var(--mint);position:relative}
+.screen{height:100%;border-radius:36px;background:#fff;color:#0b0b0b;overflow:hidden;display:flex;flex-direction:column;font-size:13px}
+.status{display:flex;justify-content:space-between;align-items:center;padding:12px 22px 4px;font:600 13px "Space Grotesk",sans-serif}
+.island{width:86px;height:24px;background:#0b0b0b;border-radius:20px}
+.apphead{padding:10px 18px 8px}
+.apphead b{font-size:24px;font-weight:900;letter-spacing:-.03em}
+.apphead span{display:block;color:#6b6b6b;font-size:12.5px}
+.chips{display:flex;gap:6px;padding:4px 18px 10px;overflow:hidden}
+.chip{flex:none;padding:5px 11px;border-radius:999px;background:#f1f1f1;font-size:12px;font-weight:500}
+.chip.on{background:#0b0b0b;color:#b8f5d0}
+.alert{margin:0 14px 10px;padding:10px 12px;border-radius:14px;background:#b8f5d0;display:flex;gap:10px;align-items:center;font-size:12.5px;line-height:1.35}
+.alert i{flex:none;width:26px;height:26px;border-radius:50%;background:#0b0b0b;display:grid;place-items:center}
+.list{flex:1;overflow:hidden;padding:0 14px}
+.show{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 4px;border-top:1px solid #ececec}
+.date{text-align:center;line-height:1.1}
+.date b{display:block;font:700 20px "Space Grotesk",sans-serif}
+.date small{font-size:11px;color:#6b6b6b}
+.show strong{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.show em{font-style:normal;color:#6b6b6b;font-size:11.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:6px;background:#f1f1f1;white-space:nowrap}
+.tag.hot{background:#0b0b0b;color:#b8f5d0}
+.tabbar{display:flex;justify-content:space-around;padding:10px 0 16px;border-top:1px solid #ececec;font-size:11px;color:#8a8a8a}
+.tabbar .on{color:#0b0b0b;font-weight:700}
+h2{font-weight:900;font-size:clamp(28px,3.4vw,42px);line-height:1.2;letter-spacing:-.03em;margin:0 0 18px}
+.lede{font-size:17px;color:var(--soft);max-width:36em;margin:0}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fact{border-top:2px solid var(--ink);padding-top:12px}
+.fact b{display:block;font:700 clamp(30px,3.4vw,44px)/1 "Space Grotesk",sans-serif;letter-spacing:-.03em;margin-bottom:6px}
+.fact span{font-size:14px;color:var(--soft)}
+.work{background:var(--panel)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.feats{display:grid;gap:14px;margin-top:28px}
+.feat{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--mint);display:grid;place-items:center}
+.feat h3{margin:2px 0 4px;font-size:17px}
+.feat p{margin:0;font-size:15px;color:var(--soft)}
+.store{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.store .btn{border-color:var(--ink)}
+.store .btn.solid{background:var(--ink);color:var(--bg)}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,32px);margin-top:36px}
+.way svg{width:100%;height:120px;display:block;margin-bottom:16px}
+.way h3{font-size:20px;margin:0 0 6px}
+.way p{margin:0;color:var(--soft);font-size:15.5px}
+.soon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:32px}
+.card{border:1px dashed var(--soft);border-radius:20px;padding:24px;display:grid;gap:10px;align-content:start}
+.card b{font-size:clamp(26px,3vw,36px);letter-spacing:-.03em;line-height:1}
+.card p{margin:0;color:var(--soft);font-size:15px}
+.badge{justify-self:start;background:var(--mint);color:#0b0b0b;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px}
+.bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--ink)}
+.contact{background:var(--ink);color:var(--bg)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.contact .lede{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.mail{font:700 clamp(24px,3vw,36px) "Space Grotesk",sans-serif;letter-spacing:-.02em;color:var(--mint);text-decoration:none;overflow-wrap:anywhere;display:inline-block;margin-top:20px}
+form{display:grid;gap:12px}
+label{font-size:14px;font-weight:500;display:grid;gap:6px}
+input,select,textarea{font:16px "Noto Sans KR",sans-serif;padding:12px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--bg) 30%,transparent);background:color-mix(in srgb,var(--bg) 8%,transparent);color:var(--bg);width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--mint);outline-offset:1px}
+.send{background:var(--mint);color:#0b0b0b;border:0;cursor:pointer;justify-self:start}
+.done{background:var(--mint);color:#0b0b0b;border-radius:14px;padding:16px;font-weight:500}
+footer{border-top:1px solid var(--line);padding-block:24px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));font-size:13.5px;color:var(--soft)}
+footer .biz{display:block;margin-top:8px;font-size:12.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:860px){.hero,.about,.app,.contact .wrap{grid-template-columns:minmax(0,1fr)}.field{padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}.stage{padding-inline:max(5vw,16px)}.big{font-size:clamp(96px,28vw,170px)}}
+@media(max-width:600px){nav ul{gap:14px;font-size:14px}.ways{grid-template-columns:minmax(0,1fr)}.way{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}.way svg{height:90px;margin:0}.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}.soon{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.alert{animation:pop .6s 1s both}@keyframes pop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top"><span class="mark">519</span>519 스튜디오</a>
+  <ul><li><a href="#about">소개</a></li><li><a href="#conmoa">콘모아</a></li><li><a href="#next">개발 중</a></li><li><a href="#how">일하는 방식</a></li><li><a href="#contact">문의</a></li></ul>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="field">
+    <p class="big">519</p>
+    <div>
+      <h1>매일 열고 싶은 앱을 만듭니다</h1>
+      <p>519 스튜디오는 일상의 작은 불편에서 출발해 단순하고 직관적인 모바일 앱을 만드는 앱 개발 스튜디오입니다.</p>
+      <div class="cta"><a class="btn solid" href="#conmoa">콘모아 살펴보기</a><a class="btn" href="#contact">문의하기</a></div>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="phone" role="img" aria-label="콘모아 앱 화면">
+      <div class="screen">
+        <div class="status"><span>9:41</span><span class="island"></span><span>5G ▮</span></div>
+        <div class="apphead"><b>콘모아</b><span>이번 달 내 관심 공연 7개</span></div>
+        <div class="chips"><span class="chip on">전체</span><span class="chip">서울</span><span class="chip">인천·경기</span><span class="chip">페스티벌</span></div>
+        <div class="alert"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="#b8f5d0"><path d="M12 22a2.5 2.5 0 0 0 2.4-2h-4.8A2.5 2.5 0 0 0 12 22Zm7-6V11a7 7 0 0 0-5.5-6.8V3a1.5 1.5 0 0 0-3 0v1.2A7 7 0 0 0 5 11v5l-2 2v1h18v-1Z"/></svg></i><span><b>내일 오후 8시 예매 오픈</b><br>루나 웨이브 앙코르 콘서트</span></div>
+        <div class="list" id="shows"></div>
+        <div class="tabbar"><span class="on">홈</span><span>캘린더</span><span>알림</span><span>내 공연</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="about"><div class="wrap about">
+  <div>
+    <h2>작게 시작해서, 끝까지 다듬습니다</h2>
+    <p class="lede">아이디어를 빠르게 앱으로 만들고, 출시 뒤에도 사용자의 목소리를 들으며 계속 고쳐 나갑니다. 기획부터 디자인, 개발, 스토어 출시까지 한 팀에서 합니다.</p>
+  </div>
+  <div class="facts">
+    <div class="fact"><b class="en">1</b><span>출시한 앱, 콘모아</span></div>
+    <div class="fact"><b class="en">2</b><span>개발 중인 앱</span></div>
+    <div class="fact"><b class="en">A–Z</b><span>기획부터 출시까지</span></div>
+  </div>
+</div></section>
+
+<section class="band work" id="conmoa"><div class="wrap app">
+  <div>
+    <h2>콘모아, 흩어진 공연 정보를 한 화면에</h2>
+    <p class="lede">공연 일정, 예매 오픈, 공연장 정보가 여러 예매처에 나뉘어 있어 매번 찾아다녀야 했던 불편함. 콘모아는 그 정보를 한곳에 모아 관심 있는 공연만 골라 보여줍니다.</p>
+    <div class="store"><a class="btn solid" href="#contact">App Store</a><a class="btn" href="#contact">Google Play</a></div>
+  </div>
+  <div class="feats" id="feats"></div>
+</div></section>
+
+<section class="band" id="next"><div class="wrap">
+  <h2>지금 만들고 있는 앱</h2>
+  <p class="lede">새로운 앱 두 개를 개발하고 있습니다. 이름과 자세한 내용은 출시가 가까워지면 공개할게요.</p>
+  <div class="soon">
+    <div class="card"><span class="badge">개발 중</span><b class="en">Project 01</b><p>새로운 앱을 준비하고 있습니다.</p><div class="bar"><i style="width:60%"></i></div></div>
+    <div class="card"><span class="badge">개발 중</span><b class="en">Project 02</b><p>새로운 앱을 준비하고 있습니다.</p><div class="bar"><i style="width:35%"></i></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+  <h2>우리가 일하는 방식</h2>
+  <p class="lede">세 가지 원칙으로 모든 앱을 만듭니다.</p>
+  <div class="ways" id="ways"></div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2>함께 만들 이야기가 있나요?</h2>
+    <p class="lede">협업, 제휴, 콘모아 관련 문의 모두 환영합니다. 양식을 채우면 내용이 담긴 메일 창이 열립니다. 보통 영업일 기준 이틀 안에 답장드립니다.</p>
+    <a class="mail" href="mailto:519_studio@naver.com">519_studio@naver.com</a>
+  </div>
+  <div id="formbox">
+    <form id="f">
+      <label for="nm">이름 또는 회사명<input id="nm" required autocomplete="name"></label>
+      <label for="em">이메일<input id="em" type="email" required autocomplete="email"></label>
+      <label for="tp">문의 종류<select id="tp"><option>협업·외주 개발</option><option>제휴·광고</option><option>콘모아 이용 문의</option><option>기타</option></select></label>
+      <label for="msg">내용<textarea id="msg" required></textarea></label>
+      <button class="btn send" type="submit">메일로 보내기</button>
+    </form>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 519 스튜디오</span><span>콘모아 · 앱 개발 스튜디오</span></div>
+  <!-- 사업자등록증이 나오면 이 주석을 풀고 실제 정보로 채워 주세요
+  <div class="wrap biz">상호 519 스튜디오 · 대표 OOO · 사업자등록번호 000-00-00000 · 주소 OOO · 519_studio@naver.com</div>
+  -->
+</footer>
+
+<script>
+{
+const shows=[["12","토","루나 웨이브 앙코르","인스파이어 아레나 · 인천","오픈 D-1",1],["14","월","새벽밴드 단독 공연","블루스퀘어 · 서울","예매중",0],["20","일","블루하우스 투어","KSPO DOME · 서울","예매중",0],["27","일","겨울밤 재즈 페스타","송도 컨벤시아 · 인천","오픈 12/15",0],["31","수","카운트다운 라이브","고척스카이돔 · 서울","매진임박",1]];
+document.getElementById('shows').innerHTML=shows.map(s=>`<div class="show"><div class="date"><b>${s[0]}</b><small>12월 ${s[1]}</small></div><div><strong>${s[2]}</strong><em>${s[3]}</em></div><span class="tag${s[5]?' hot':''}">${s[4]}</span></div>`).join('');
+const ic={cal:'<path d="M7 2v3M17 2v3M3 9h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4ZM10 21h4"/>',pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/>'};
+const feats=[["cal","관심 공연을 한 화면에","좋아하는 아티스트를 등록하면 공연 일정이 캘린더에 자동으로 모입니다."],["bell","예매 오픈 알림","예매 시작 전에 알려줘서 티켓팅 시간을 놓치지 않습니다."],["pin","날짜·지역·장르로 찾기","이번 주말, 우리 동네, 좋아하는 장르로 바로 걸러 볼 수 있습니다."]];
+document.getElementById('feats').innerHTML=feats.map(f=>`<div class="feat"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b0b0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[f[0]]}</svg></span><div><h3>${f[1]}</h3><p>${f[2]}</p></div></div>`).join('');
+const art=[
+ `<rect x="10" y="20" width="200" height="80" rx="14" fill="var(--panel)"/><circle cx="60" cy="60" r="26" fill="var(--mint)"/><circle cx="60" cy="52" r="9" fill="var(--ink)"/><path d="M42 78a18 14 0 0 1 36 0" fill="var(--ink)"/><path d="M104 44h80M104 62h60M104 80h70" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/>`,
+ `<rect x="70" y="14" width="80" height="96" rx="16" fill="var(--panel)"/><rect x="84" y="30" width="52" height="64" rx="8" fill="var(--mint)"/><circle cx="110" cy="62" r="12" fill="var(--ink)"/><path d="M30 62h28M162 62h28" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/>`,
+ `<path d="M20 96 C60 96 60 70 100 70 S150 40 200 24" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/><path d="M20 96 C60 96 60 70 100 70 S150 40 200 24" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/>${[[20,96],[100,70],[200,24]].map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i==2?14:9}" fill="${i==2?'var(--mint)':'var(--ink)'}" stroke="var(--ink)" stroke-width="3"/>`).join('')}`];
+const ways=[["사용자에게서 시작합니다","실제로 앱을 쓸 사람의 불편함을 먼저 듣고, 그 문제를 푸는 데 집중합니다."],["꼭 필요한 것만 남깁니다","기능을 늘리기보다 가장 쉽게 쓰이는 방법을 고민합니다."],["출시 뒤에도 계속 다듬습니다","피드백과 사용 데이터를 보며 업데이트를 꾸준히 이어갑니다."]];
+document.getElementById('ways').innerHTML=ways.map((w,i)=>`<div class="way"><svg viewBox="0 0 220 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${art[i]}</svg><div><h3>${w[0]}</h3><p>${w[1]}</p></div></div>`).join('');
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=document.getElementById('nm').value.trim(),m=document.getElementById('em').value.trim(),t=document.getElementById('tp').value;
+  const body=document.getElementById('msg').value.trim();
+  location.href='mailto:519_studio@naver.com?subject='+encodeURIComponent('['+t+'] '+n+' 문의')+'&body='+encodeURIComponent(body+'\n\n회신 이메일: '+m);
+  document.getElementById('formbox').innerHTML=`<div class="done">${esc(n)}님, 메일 앱이 열렸어요. 메일을 보내 주시면 ${esc(m)}로 답장드릴게요. 메일 앱이 열리지 않으면 519_studio@naver.com으로 직접 보내 주세요.</div>`;
+});
+}
+</script>
+</body>
+</html>
