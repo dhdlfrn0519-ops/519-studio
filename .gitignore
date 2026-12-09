@@ -1,0 +1,27 @@
+# 이 저장소의 모든 파일은 GitHub Pages로 519studio.kr에 공개됩니다.
+# 사이트에 올리면 안 되는 파일은 여기에 추가하세요.
+
+# 디자인 원본·작업 파일 (로고 원본, 블로그 이미지 등)
+brand/
+
+# 비밀 정보
+.env
+.env.*
+*.key
+*.pem
+
+# Claude Code 개인 설정
+.claude/settings.local.json
+
+# 운영체제·편집기 파일
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*~
+
+# 나중에 빌드 도구를 쓸 경우
+node_modules/
+dist/
